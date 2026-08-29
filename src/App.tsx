@@ -1,0 +1,637 @@
+import { useState } from 'react';
+import confetti from 'canvas-confetti';
+import { ANNIVERSARY_CONFIG, type RememberQuestion } from './config/anniversaryData';
+import { soundEngine } from './utils/soundEngine';
+import { FloatingBackground } from './components/FloatingBackground';
+import { CatMochi } from './components/CatMochi';
+import { CatMilo } from './components/CatMilo';
+import { PawCanvas } from './components/PawCanvas';
+import { AnniversaryQuiz } from './components/AnniversaryQuiz';
+import { MemoryJarsSection } from './components/MemoryJarsSection';
+import { LoveCouponBoardingPass } from './components/LoveCouponBoardingPass';
+import { MysteryBoxesSection } from './components/MysteryBoxesSection';
+import { TypewriterLetter } from './components/TypewriterLetter';
+import { PolaroidGallery } from './components/PolaroidGallery';
+import { EasterEggs } from './components/EasterEggs';
+import { Heart, Sparkles, ArrowRight, Volume2, VolumeX, Lock } from 'lucide-react';
+import type { PawPrint, EnvironmentMode } from './types';
+
+export function App() {
+  // Story Stage State (0 to 12)
+  const [storyStage, setStoryStage] = useState(0);
+
+  // Audio Engine State
+  const [audioActive, setAudioActive] = useState(false);
+
+  // Environment Mode State
+  const [envMode, setEnvMode] = useState<EnvironmentMode>('day');
+
+  // Cat Poses & Expressions
+  const [mochiExpression, setMochiExpression] = useState<'happy' | 'sad' | 'surprised' | 'sleeping' | 'blushing' | 'teary' | 'love'>('happy');
+  const [mochiPose, setMochiPose] = useState<'sitting' | 'reaching' | 'hugging' | 'curled' | 'flopped' | 'running'>('sitting');
+  const [miloExpression, setMiloExpression] = useState<'happy' | 'sad' | 'surprised' | 'sleeping' | 'blushing' | 'teary' | 'love'>('happy');
+  const [miloPose, setMiloPose] = useState<'sitting' | 'reaching' | 'hugging' | 'curled' | 'flopped' | 'running'>('sitting');
+
+  // Paw Game State (Stage 6)
+  const [pawPrints, setPawPrints] = useState<PawPrint[]>([]);
+  const [catsDistance, setCatsDistance] = useState<'far' | 'medium' | 'together'>('far');
+  const [isCatGameComplete, setIsCatGameComplete] = useState(false);
+
+  // Step 7 "Do You Remember?" Trivia State
+  const [rememberIdx, setRememberIdx] = useState(0);
+  const [rememberSelected, setRememberSelected] = useState<number | null>(null);
+  const [rememberReaction, setRememberReaction] = useState<string | null>(null);
+
+  // Step 9 Heart Meter Overload State
+  const [heartMeterValue, setHeartMeterValue] = useState('0%');
+  const [isHeartMeterOverloaded, setIsHeartMeterOverloaded] = useState(false);
+
+  // Step 11 Final Box Reveal State
+  const [isFinalRevealActive, setIsFinalRevealActive] = useState(false);
+  const [revealSubStage, setRevealSubStage] = useState(1);
+
+  // Easter Eggs & Secrets Modal
+  const [easterEggMessage, setEasterEggMessage] = useState<string | null>(null);
+
+  const handleToggleAudio = () => {
+    const next = !audioActive;
+    setAudioActive(next);
+    soundEngine.toggleMute(next);
+  };
+
+  // Easter Egg Clicks
+  const handleNoseClick = () => {
+    soundEngine.playMeow('high');
+    setEasterEggMessage("You found me. 🥺❤️");
+  };
+
+  // Stage 0 -> 1: Start Story
+  const handleStartStory = () => {
+    soundEngine.playSparkle();
+    setStoryStage(1);
+    setMochiExpression('happy');
+    setMiloExpression('happy');
+  };
+
+  // Stage 1 Welcome Choice
+  const handleWelcomeChoice = (choice: 'yes' | 'no_choice') => {
+    if (choice === 'no_choice') {
+      soundEngine.playMeow('dramatic');
+      setMochiExpression('surprised');
+      setMiloExpression('surprised');
+      setEasterEggMessage("Cat reaction: Correct answer. 😼");
+      setTimeout(() => {
+        setStoryStage(2);
+      }, 1500);
+    } else {
+      soundEngine.playSparkle();
+      setMochiExpression('love');
+      setMiloExpression('love');
+      setStoryStage(2);
+    }
+  };
+
+  // Stage 2 Quiz Complete -> Stage 3
+  const handleCompleteQuiz = () => {
+    soundEngine.playSparkle();
+    setStoryStage(3);
+  };
+
+  // Stage 3 First Box Unlock -> Stage 4
+  const handleUnlockBox1 = () => {
+    soundEngine.playSparkle();
+    confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+    setStoryStage(4);
+  };
+
+  // Stage 4 Memory Jars Complete -> Stage 5 (Boarding Pass & Wheel)
+  const handleCompleteJars = () => {
+    soundEngine.playSparkle();
+    setStoryStage(5);
+  };
+
+  // Stage 5 Boarding Pass & Wheel Complete -> Stage 6 (Paw Game)
+  const handleCompleteBoardingPass = () => {
+    soundEngine.playSparkle();
+    setStoryStage(6);
+  };
+
+  // Stage 6 Paw Game Click
+  const handleAddPaw = (x: number, y: number) => {
+    soundEngine.playPop();
+    const newPaw: PawPrint = {
+      id: Date.now() + Math.random(),
+      x,
+      y,
+      rotation: Math.random() * 40 - 20,
+    };
+    const updated = [...pawPrints, newPaw];
+    setPawPrints(updated);
+
+    if (updated.length >= 7 && !isCatGameComplete) {
+      setCatsDistance('medium');
+      setMochiPose('running');
+      setMiloPose('running');
+
+      setTimeout(() => {
+        setCatsDistance('together');
+        setIsCatGameComplete(true);
+        setMochiPose('hugging');
+        setMiloPose('hugging');
+        soundEngine.playReunionFanfare();
+        confetti({ particleCount: 80, spread: 80, origin: { y: 0.5 } });
+      }, 1000);
+    }
+  };
+
+  // Stage 7 "Do You Remember?" Trivia Select
+  const handleSelectRemember = (idx: number) => {
+    setRememberSelected(idx);
+    const questions: RememberQuestion[] = ANNIVERSARY_CONFIG.rememberQuestions;
+    const currentQ = questions[rememberIdx];
+
+    if (idx === currentQ.correctIndex) {
+      soundEngine.playSparkle();
+      setRememberReaction(currentQ.correctReaction);
+    } else {
+      soundEngine.playMeow('dramatic');
+      setRememberReaction(currentQ.funnyReaction);
+    }
+  };
+
+  const handleNextRemember = () => {
+    soundEngine.playPop();
+    setRememberSelected(null);
+    setRememberReaction(null);
+
+    const questions: RememberQuestion[] = ANNIVERSARY_CONFIG.rememberQuestions;
+    if (rememberIdx < questions.length - 1) {
+      setRememberIdx(rememberIdx + 1);
+    } else {
+      setStoryStage(8); // Proceed to Mystery Boxes
+    }
+  };
+
+  // Stage 8 Mystery Boxes Complete -> Stage 9 Heart Meter
+  const handleCompleteBoxes = () => {
+    soundEngine.playSparkle();
+    setStoryStage(9);
+
+    const steps = ['0%', '10%', '25%', '50%', '75%', '99%', '100%', '999%', '9999%', '∞'];
+    let idx = 0;
+    const interval = setInterval(() => {
+      idx++;
+      if (idx < steps.length) {
+        soundEngine.playPop();
+        setHeartMeterValue(steps[idx]);
+      } else {
+        clearInterval(interval);
+        soundEngine.playSparkle();
+        setIsHeartMeterOverloaded(true);
+      }
+    }, 400);
+  };
+
+  // Stage 9 Heart Meter Continue -> Stage 10 Night Letter
+  const handleProceedToLetter = () => {
+    soundEngine.playSparkle();
+    setEnvMode('night');
+    setStoryStage(10);
+  };
+
+  // Stage 10 Letter Complete -> Stage 11 Final Box
+  const handleCompleteLetter = () => {
+    soundEngine.playSparkle();
+    setStoryStage(11);
+  };
+
+  // Stage 11 Open Final Box Climax
+  const handleOpenFinalBox = () => {
+    soundEngine.playSparkle();
+    setIsFinalRevealActive(true);
+    setRevealSubStage(1);
+
+    setTimeout(() => setRevealSubStage(2), 1200);
+    setTimeout(() => setRevealSubStage(3), 2500);
+    setTimeout(() => setRevealSubStage(4), 3800);
+    setTimeout(() => {
+      setRevealSubStage(5);
+      soundEngine.playReunionFanfare();
+      confetti({
+        particleCount: 160,
+        spread: 100,
+        origin: { y: 0.5 },
+        colors: ['#FF1744', '#FF80AB', '#FFD54F', '#70D6FF', '#B388FF'],
+      });
+    }, 5200);
+  };
+
+  const handleFinishFinalReveal = () => {
+    soundEngine.playSparkle();
+    setIsFinalRevealActive(false);
+    setEnvMode('sunset');
+    setStoryStage(12); // Proceed to Polaroid Gallery
+  };
+
+  // Stage 12 Replay Story
+  const handleReplayStory = () => {
+    soundEngine.playSparkle();
+    setStoryStage(0);
+    setEnvMode('day');
+    setCatsDistance('far');
+    setPawPrints([]);
+    setIsCatGameComplete(false);
+    setRememberIdx(0);
+    setRememberSelected(null);
+    setRememberReaction(null);
+    setHeartMeterValue('0%');
+    setIsHeartMeterOverloaded(false);
+    setIsFinalRevealActive(false);
+    setMochiPose('sitting');
+    setMiloPose('sitting');
+    setMochiExpression('happy');
+    setMiloExpression('happy');
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col relative select-none font-sans overflow-x-hidden">
+      {/* ATMOSPHERIC BACKGROUND & FLOATING PARTICLES */}
+      <FloatingBackground mode={envMode} />
+
+      {/* EASTER EGGS IDLE & SECRET HANDLERS */}
+      <EasterEggs />
+
+      {/* TOP HEADER CONTROLS */}
+      <header className="sticky top-0 z-40 w-full px-4 py-3 bg-white/70 backdrop-blur-lg border-b border-pink-200/50 shadow-sm flex items-center justify-between">
+        <div className="flex items-center gap-2 cursor-pointer" onClick={handleReplayStory}>
+          <span className="text-3xl animate-bounce">🐱</span>
+          <div>
+            <h1 className="font-display font-bold text-xl md:text-2xl bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent leading-none">
+              Our Story
+            </h1>
+            <span className="text-[10px] text-pink-400 font-semibold">Anniversary Journey 💖</span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleToggleAudio}
+            className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold transition ${
+              audioActive ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+            }`}
+          >
+            {audioActive ? <Volume2 className="w-3.5 h-3.5 animate-bounce" /> : <VolumeX className="w-3.5 h-3.5" />}
+            {audioActive ? '🎵 Play Our Song' : '🔇 Song Off'}
+          </button>
+        </div>
+      </header>
+
+      {/* EASTER EGG SECRET POPUP NOTIFICATION */}
+      {easterEggMessage && (
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-pink-500 text-white px-5 py-2 rounded-full font-bold text-xs shadow-xl animate-bounce flex items-center gap-2">
+          <span>{easterEggMessage}</span>
+          <button onClick={() => setEasterEggMessage(null)} className="ml-2 font-black">✕</button>
+        </div>
+      )}
+
+      {/* MAIN STORY CONTAINER */}
+      <main className={`flex-1 w-full mx-auto px-4 py-6 z-20 flex flex-col justify-center items-center ${storyStage === 12 ? 'max-w-6xl' : 'max-w-4xl'}`}>
+        {/* STAGE 0 — THE STORY TEASER */}
+        {storyStage === 0 && (
+          <div className="w-full text-center space-y-6 animate-scale-up my-auto">
+            <div className="relative w-full min-h-[300px] bg-white/40 backdrop-blur-md rounded-3xl border-2 border-pink-200 shadow-xl flex items-center justify-between px-8 md:px-16 overflow-hidden">
+              <CatMochi expression="happy" pose="sitting" onNoseClick={handleNoseClick} />
+              <div className="text-4xl animate-pulse">☁️ 💖 ✨</div>
+              <CatMilo expression="happy" pose="sitting" onNoseClick={handleNoseClick} />
+            </div>
+
+            <div className="space-y-3 max-w-lg mx-auto bg-white/80 backdrop-blur-md p-6 rounded-3xl border border-pink-200 shadow-lg">
+              <h2 className="font-display font-black text-3xl md:text-4xl text-pink-600">
+                🐾 {ANNIVERSARY_CONFIG.introTitle}
+              </h2>
+              <p className="font-handwriting text-base md:text-lg text-purple-700 font-bold">
+                "{ANNIVERSARY_CONFIG.introSubtitle}"
+              </p>
+
+              <button
+                onClick={handleStartStory}
+                className="w-full py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 text-white font-black text-lg shadow-xl hover:scale-105 transition flex items-center justify-center gap-2 animate-bounce"
+              >
+                {ANNIVERSARY_CONFIG.startButtonText} <ArrowRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* STAGE 1 — THE WELCOME (CINEMATIC OPENING) */}
+        {storyStage === 1 && (
+          <div className="w-full max-w-xl mx-auto text-center space-y-6 animate-fade-in my-auto">
+            <div className="flex justify-center items-center gap-8 py-4">
+              <CatMochi expression="love" pose="reaching" className="scale-110" />
+              <Heart className="w-12 h-12 text-pink-500 fill-pink-500 animate-ping" />
+              <CatMilo expression="love" pose="reaching" className="scale-110" />
+            </div>
+
+            <div className="bg-white/90 backdrop-blur-md p-6 rounded-3xl border-2 border-pink-300 shadow-xl space-y-4">
+              <p className="font-display text-2xl font-bold text-slate-700">{ANNIVERSARY_CONFIG.welcomeSubtitle1}</p>
+              <p className="font-display text-2xl font-bold text-pink-600">{ANNIVERSARY_CONFIG.welcomeSubtitle2}</p>
+              <h3 className="font-display font-black text-3xl md:text-4xl text-purple-600">
+                {ANNIVERSARY_CONFIG.welcomeSubtitle3}
+              </h3>
+
+              <div className="pt-4 space-y-2">
+                <span className="text-xs uppercase font-bold text-slate-500 tracking-widest block">Ready to begin?</span>
+                <div className="flex gap-3 justify-center">
+                  <button
+                    onClick={() => handleWelcomeChoice('yes')}
+                    className="flex-1 py-3 rounded-2xl bg-pink-500 text-white font-black text-base shadow hover:bg-pink-600 hover:scale-105 transition"
+                  >
+                    💗 YES
+                  </button>
+                  <button
+                    onClick={() => handleWelcomeChoice('no_choice')}
+                    className="flex-1 py-3 rounded-2xl bg-purple-100 text-purple-800 font-bold text-base border border-purple-300 hover:bg-purple-200 hover:scale-105 transition"
+                  >
+                    😼 I HAVE NO CHOICE
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* STAGE 2 — ANNIVERSARY QUIZ */}
+        {storyStage === 2 && <AnniversaryQuiz onCompleteQuiz={handleCompleteQuiz} />}
+
+        {/* STAGE 3 — UNLOCK THE FIRST BOX */}
+        {storyStage === 3 && (
+          <div className="w-full max-w-md mx-auto text-center space-y-6 animate-scale-up my-auto">
+            <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border-4 border-pink-300 shadow-2xl space-y-5">
+              <div className="relative inline-block animate-bounce cursor-pointer" onClick={handleUnlockBox1}>
+                <span className="text-7xl">🎁</span>
+                <Lock className="w-8 h-8 text-pink-500 absolute -top-2 -right-2 bg-white rounded-full p-1 border-2 border-pink-300" />
+              </div>
+
+              <h3 className="font-display font-black text-3xl text-pink-600">
+                🎁 You unlocked your first surprise!
+              </h3>
+
+              <div className="p-4 bg-pink-50 rounded-2xl border border-pink-200 text-left space-y-2">
+                <span className="text-xs font-bold text-pink-500 block">{ANNIVERSARY_CONFIG.firstMemory.date}</span>
+                <h4 className="font-bold text-slate-800 text-base">{ANNIVERSARY_CONFIG.firstMemory.title}</h4>
+                <p className="text-xs text-slate-600 font-medium leading-relaxed">
+                  "{ANNIVERSARY_CONFIG.firstMemory.message}"
+                </p>
+              </div>
+
+              <button
+                onClick={handleUnlockBox1}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-base shadow-lg hover:scale-105 transition flex items-center justify-center gap-2"
+              >
+                OPEN BOX & CONTINUE ➔ <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* STAGE 4 — MEMORY JARS */}
+        {storyStage === 4 && <MemoryJarsSection onCompleteJars={handleCompleteJars} />}
+
+        {/* STAGE 5 — LOVE COUPON WHEEL & BOARDING PASS */}
+        {storyStage === 5 && <LoveCouponBoardingPass onCompleteSection={handleCompleteBoardingPass} />}
+
+        {/* STAGE 6 — CAT LOVE GAME */}
+        {storyStage === 6 && (
+          <div className="w-full space-y-4 text-center select-none animate-scale-up my-auto">
+            <div className="bg-white/80 backdrop-blur-md p-4 rounded-2xl border border-pink-200 inline-block shadow-sm">
+              <h3 className="font-display font-black text-2xl text-pink-600">
+                Help Kunjipoo & Kunjii find each other! 🐾
+              </h3>
+              <p className="text-xs text-purple-600 font-semibold">
+                Click anywhere on stage to place paw prints!
+              </p>
+            </div>
+
+            <div className="relative w-full min-h-[340px] bg-white/40 backdrop-blur-md rounded-3xl border-2 border-pink-200 shadow-xl flex items-center justify-between px-6 md:px-16 overflow-hidden">
+              <PawCanvas pawPrints={pawPrints} onAddPaw={handleAddPaw} />
+
+              <div className={`transition-all duration-1000 z-20 ${catsDistance === 'together' ? 'translate-x-[120px] md:translate-x-[200px]' : ''}`}>
+                <CatMochi expression={mochiExpression} pose={mochiPose} />
+              </div>
+
+              {catsDistance === 'far' && (
+                <span className="text-xs font-bold text-pink-500 bg-white/80 px-3 py-1 rounded-full border border-pink-200 z-10">
+                  Tap stage to build paw path! 🐾
+                </span>
+              )}
+
+              <div className={`transition-all duration-1000 z-20 ${catsDistance === 'together' ? '-translate-x-[120px] md:-translate-x-[200px]' : ''}`}>
+                <CatMilo expression={miloExpression} pose={miloPose} />
+              </div>
+            </div>
+
+            {isCatGameComplete && (
+              <div className="bg-white/90 backdrop-blur-md p-6 rounded-3xl border-2 border-pink-300 shadow-xl space-y-3 max-w-lg mx-auto animate-scale-up">
+                <h3 className="font-display font-black text-3xl text-pink-600">
+                  Just like us... ❤️
+                </h3>
+                <p className="text-sm font-handwriting text-purple-800 font-bold leading-relaxed">
+                  "No matter how far apart we are, somehow we always find our way back to each other."
+                </p>
+                <button
+                  onClick={() => setStoryStage(7)}
+                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-base shadow-lg hover:scale-105 transition flex items-center justify-center gap-2"
+                >
+                  CONTINUE OUR STORY 🐾 <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* STAGE 7 — "DO YOU REMEMBER?" TRIVIA */}
+        {storyStage === 7 && (
+          <div className="w-full max-w-xl mx-auto bg-white/90 backdrop-blur-md rounded-3xl p-6 border-4 border-pink-300 shadow-2xl space-y-6 text-center animate-scale-up">
+            <div className="space-y-1">
+              <span className="text-4xl inline-block animate-bounce">💭</span>
+              <h3 className="font-display font-black text-3xl text-pink-600">
+                DO YOU REMEMBER?
+              </h3>
+            </div>
+
+            <div className="flex justify-center gap-6">
+              <CatMochi expression={rememberSelected !== null ? 'love' : 'happy'} pose="sitting" />
+              <CatMilo expression={rememberSelected !== null ? 'love' : 'happy'} pose="sitting" />
+            </div>
+
+            <div className="p-4 bg-pink-50 rounded-2xl border border-pink-200">
+              <p className="font-display font-bold text-lg text-slate-800">
+                "{ANNIVERSARY_CONFIG.rememberQuestions[rememberIdx].question}"
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {ANNIVERSARY_CONFIG.rememberQuestions[rememberIdx].options.map((opt, idx) => (
+                <button
+                  key={opt}
+                  onClick={() => handleSelectRemember(idx)}
+                  disabled={rememberSelected !== null}
+                  className={`p-3.5 rounded-2xl font-bold text-sm transition border-2 text-left flex items-center justify-between ${
+                    rememberSelected === idx
+                      ? 'bg-pink-500 text-white border-pink-600 scale-105 shadow'
+                      : rememberSelected !== null
+                      ? 'bg-slate-100 text-slate-400 opacity-60'
+                      : 'bg-white hover:bg-pink-100 text-slate-700 border-pink-200 hover:scale-102 shadow-sm'
+                  }`}
+                >
+                  <span>{opt}</span>
+                  {rememberSelected === idx && <Sparkles className="w-4 h-4 text-white" />}
+                </button>
+              ))}
+            </div>
+
+            {rememberReaction && (
+              <div className="space-y-4 pt-2 animate-bounce">
+                <div className="p-3 bg-purple-100 rounded-2xl border border-purple-300 text-purple-800 font-bold text-sm">
+                  {rememberReaction}
+                </div>
+
+                <button
+                  onClick={handleNextRemember}
+                  className="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-black text-base shadow-lg hover:scale-105 transition flex items-center justify-center gap-2"
+                >
+                  CONTINUE TO MYSTERY BOXES ➔ <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* STAGE 8 — FOUR MYSTERY BOXES */}
+        {storyStage === 8 && <MysteryBoxesSection onCompleteBoxes={handleCompleteBoxes} />}
+
+        {/* STAGE 9 — THE HEART METER */}
+        {storyStage === 9 && (
+          <div className="w-full max-w-lg mx-auto bg-white/90 backdrop-blur-md rounded-3xl p-8 border-4 border-pink-300 shadow-2xl space-y-6 text-center animate-scale-up my-auto">
+            <h3 className="font-display font-black text-3xl text-pink-600">
+              How much do I love you?
+            </h3>
+
+            <div className="space-y-3 py-4">
+              <div className="font-display font-black text-6xl text-amber-500 tracking-wider animate-pulse">
+                {heartMeterValue}
+              </div>
+
+              <div className="w-full bg-pink-200 h-6 rounded-full overflow-hidden p-1 border border-pink-300 shadow-inner">
+                <div
+                  className="bg-gradient-to-r from-pink-500 to-rose-500 h-full rounded-full transition-all duration-300"
+                  style={{ width: `${isHeartMeterOverloaded ? 100 : Math.min(parseInt(heartMeterValue) || 10, 100)}%` }}
+                />
+              </div>
+            </div>
+
+            {isHeartMeterOverloaded && (
+              <div className="space-y-4 animate-bounce">
+                <div className="p-4 bg-red-100 rounded-2xl border-2 border-red-300 text-red-700 font-black text-xl">
+                  ⚠️ ERROR: LOVE TOO LARGE TO CALCULATE! ❤️
+                </div>
+
+                <button
+                  onClick={handleProceedToLetter}
+                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-black text-base shadow-lg hover:scale-105 transition flex items-center justify-center gap-2"
+                >
+                  OPEN MY ANNIVERSARY LETTER 💌 <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* STAGE 10 — THE LETTER */}
+        {storyStage === 10 && <TypewriterLetter onCompleteLetter={handleCompleteLetter} />}
+
+        {/* STAGE 11 — THE FINAL BOX & REVEAL */}
+        {storyStage === 11 && (
+          <div className="w-full max-w-lg mx-auto text-center space-y-6 animate-scale-up my-auto">
+            {!isFinalRevealActive ? (
+              <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border-4 border-pink-300 shadow-2xl space-y-6">
+                <span className="text-7xl block animate-bounce">🎁✨</span>
+                <h3 className="font-display font-black text-3xl text-pink-600">
+                  There's still one thing left...
+                </h3>
+                <p className="text-sm text-purple-700 font-semibold">
+                  The final glowing box holds the ultimate secret.
+                </p>
+
+                <button
+                  onClick={handleOpenFinalBox}
+                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-purple-500 text-white font-black text-xl shadow-xl hover:scale-105 transition flex items-center justify-center gap-2 animate-pulse"
+                >
+                  🎁 OPEN THE FINAL BOX ❤️
+                </button>
+              </div>
+            ) : (
+              // CINEMATIC FINAL REVEAL OVERLAY
+              <div className="fixed inset-0 z-50 bg-purple-950/95 backdrop-blur-2xl flex flex-col items-center justify-center p-6 text-center text-white space-y-6 select-none animate-fade-in">
+                {revealSubStage === 1 && (
+                  <div className="space-y-4 animate-scale-up">
+                    <Heart className="w-20 h-20 text-rose-500 fill-rose-500 animate-ping mx-auto" />
+                  </div>
+                )}
+
+                {revealSubStage >= 2 && (
+                  <div className="space-y-4 animate-scale-up">
+                    <div className="flex justify-center gap-8">
+                      <CatMochi expression="love" pose="hugging" className="scale-125" />
+                      <CatMilo expression="love" pose="hugging" className="scale-125" />
+                    </div>
+
+                    <h1 className="font-display font-black text-5xl md:text-7xl text-pink-300 drop-shadow-[0_0_30px_#FF80AB] animate-bounce">
+                      HAPPY ANNIVERSARY ❤️
+                    </h1>
+                  </div>
+                )}
+
+                {revealSubStage >= 3 && (
+                  <div className="space-y-2 animate-pulse">
+                    <h2 className="font-display font-bold text-3xl md:text-4xl text-amber-300">
+                      I WOULD CHOOSE YOU AGAIN.
+                    </h2>
+                    <p className="font-handwriting text-xl text-purple-200">"In every lifetime."</p>
+                  </div>
+                )}
+
+                {revealSubStage >= 4 && (
+                  <div className="space-y-1 font-handwriting text-xl text-pink-200 animate-fade-in">
+                    <p>"In every story."</p>
+                    <p>"In every universe."</p>
+                  </div>
+                )}
+
+                {revealSubStage >= 5 && (
+                  <div className="space-y-6 pt-4 animate-scale-up">
+                    <h2 className="font-display font-black text-4xl md:text-5xl text-rose-400 drop-shadow-[0_0_20px_#FF1744]">
+                      It's always going to be you. ❤️
+                    </h2>
+
+                    <button
+                      onClick={handleFinishFinalReveal}
+                      className="px-8 py-3.5 rounded-full bg-pink-500 text-white font-black text-base shadow-xl hover:bg-pink-600 transition animate-bounce"
+                    >
+                      SEE OUR PHOTO ALBUM 📸 ➔
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* STAGE 12 — FINAL REUNION & POLAROID PHOTO GALLERY */}
+        {storyStage === 12 && <PolaroidGallery onReplayStory={handleReplayStory} />}
+      </main>
+    </div>
+  );
+}
+
+export default App;

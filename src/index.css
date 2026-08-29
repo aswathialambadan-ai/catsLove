@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mali:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Nunito', sans-serif;
+    color: #4A3E4E;
+    background-color: #FFF9F5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', cursive, sans-serif;
+  }
+
+  .font-handwriting {
+    font-family: 'Mali', cursive, sans-serif;
+  }
+}
+
+/* CUSTOM KEYFRAME ANIMATIONS */
+
+/* Tail swishing */
+@keyframes mochiTail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+@keyframes miloTail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
+.animate-mochi-tail {
+  animation: mochiTail 2.8s ease-in-out infinite;
+  transform-origin: 45px 165px;
+}
+
+.animate-milo-tail {
+  animation: miloTail 2.6s ease-in-out infinite;
+  transform-origin: 155px 165px;
+}
+
+/* Ear twitching */
+@keyframes earLeftTwitch {
+  0%, 90%, 100% { transform: rotate(0deg); }
+  94% { transform: rotate(-8deg); }
+  97% { transform: rotate(4deg); }
+}
+
+@keyframes earRightTwitch {
+  0%, 88%, 100% { transform: rotate(0deg); }
+  92% { transform: rotate(8deg); }
+  96% { transform: rotate(-4deg); }
+}
+
+.animate-ear-left {
+  animation: earLeftTwitch 5s infinite;
+}
+
+.animate-ear-right {
+  animation: earRightTwitch 5.5s infinite;
+}
+
+/* Gentle cat breathing */
+@keyframes catBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02, 0.98); }
+}
+
+.animate-breath {
+  animation: catBreath 3.2s ease-in-out infinite;
+}
+
+/* Cloud drifting */
+@keyframes cloudDrift {
+  0% { transform: translateX(-10%); }
+  100% { transform: translateX(110vw); }
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 35s linear infinite;
+}
+
+/* Twinkle stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* Floating hearts */
+@keyframes floatHeart {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.8; }
+  50% { transform: translateY(-180px) scale(1.2) rotate(15deg); opacity: 1; }
+  100% { transform: translateY(-380px) scale(0.6) rotate(-15deg); opacity: 0; }
+}
+
+.animate-float-heart {
+  animation: floatHeart 7s ease-in infinite;
+}
+
+/* Rain drops */
+@keyframes rainDrop {
+  0% { transform: translateY(-10px); opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { transform: translateY(105vh); opacity: 0; }
+}
+
+.animate-rain {
+  animation: rainDrop 0.8s linear infinite;
+}
+
+/* Cosmic Fish Swimming for Secret Mode */
+@keyframes cosmicSwim {
+  0% { transform: translateX(-10vw) translateY(0) rotate(5deg); }
+  50% { transform: translateX(50vw) translateY(-40px) rotate(-5deg); }
+  100% { transform: translateX(110vw) translateY(0) rotate(5deg); }
+}
+
+.animate-cosmic-swim {
+  animation: cosmicSwim 15s ease-in-out infinite;
+}
+
+/* Paw pop animation */
+@keyframes pawPop {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(-20deg); opacity: 0; }
+  50% { transform: translate(-50%, -50%) scale(1.3) rotate(0deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0.85; }
+}
+
+.animate-paw-pop {
+  animation: pawPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Reaching paws */
+@keyframes reachPaws {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px) scale(1.05); }
+}
+
+.animate-reach-paws {
+  animation: reachPaws 1.5s ease-in-out infinite;
+}
