@@ -2,7 +2,7 @@
 
 let audioCtx: AudioContext | null = null;
 let musicInterval: number | null = null;
-let isMuted = true;
+let isMuted = false; // Default ON as requested!
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -19,11 +19,20 @@ function getAudioContext(): AudioContext | null {
 }
 
 export const soundEngine = {
+  enableAudioContext() {
+    const ctx = getAudioContext();
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    if (!isMuted && !musicInterval) {
+      this.startBackgroundMusic();
+    }
+  },
+
   toggleMute(enabled: boolean) {
     isMuted = !enabled;
     if (enabled) {
-      getAudioContext();
-      this.startBackgroundMusic();
+      this.enableAudioContext();
     } else {
       this.stopBackgroundMusic();
     }
@@ -63,7 +72,6 @@ export const soundEngine = {
     const now = ctx.currentTime;
 
     if (pitch === 'purr') {
-      // Low vibration purr
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sawtooth';

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { ANNIVERSARY_CONFIG, type RememberQuestion } from './config/anniversaryData';
 import { soundEngine } from './utils/soundEngine';
@@ -20,8 +20,27 @@ export function App() {
   // Story Stage State (0 to 12)
   const [storyStage, setStoryStage] = useState(0);
 
-  // Audio Engine State
-  const [audioActive, setAudioActive] = useState(false);
+  // Audio Engine State — Default ON!
+  const [audioActive, setAudioActive] = useState(true);
+
+  // Auto-enable audio engine & unlock on first user gesture
+  useEffect(() => {
+    soundEngine.toggleMute(true);
+
+    const unlockAudio = () => {
+      soundEngine.enableAudioContext();
+    };
+
+    window.addEventListener('click', unlockAudio, { once: true });
+    window.addEventListener('touchstart', unlockAudio, { once: true });
+    window.addEventListener('pointerdown', unlockAudio, { once: true });
+
+    return () => {
+      window.removeEventListener('click', unlockAudio);
+      window.removeEventListener('touchstart', unlockAudio);
+      window.removeEventListener('pointerdown', unlockAudio);
+    };
+  }, []);
 
   // Environment Mode State
   const [envMode, setEnvMode] = useState<EnvironmentMode>('day');
