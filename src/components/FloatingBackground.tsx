@@ -76,6 +76,10 @@ export const FloatingBackground: React.FC<FloatingBackgroundProps> = ({ mode }) 
         }`}
       />
 
+      {/* GLOWING AMBIENT LIGHT ORBS */}
+      <div className="absolute top-1/4 -left-20 w-80 h-80 rounded-full bg-pink-300/30 blur-3xl animate-pulse" />
+      <div className="absolute bottom-1/4 -right-20 w-80 h-80 rounded-full bg-purple-300/30 blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+
       {/* RAIN EFFECT */}
       {mode === 'rainy' && (
         <div className="absolute inset-0">

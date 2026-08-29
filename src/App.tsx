@@ -298,27 +298,55 @@ export function App() {
       <main className={`flex-1 w-full mx-auto px-2.5 sm:px-4 py-4 sm:py-6 z-20 flex flex-col justify-center items-center ${storyStage === 12 ? 'max-w-6xl' : 'max-w-4xl'}`}>
         {/* STAGE 0 — THE STORY TEASER */}
         {storyStage === 0 && (
-          <div className="w-full text-center space-y-4 sm:space-y-6 animate-scale-up my-auto">
-            <div className="relative w-full min-h-[220px] sm:min-h-[300px] bg-white/40 backdrop-blur-md rounded-3xl border-2 border-pink-200 shadow-xl flex items-center justify-around sm:justify-between px-2 sm:px-8 md:px-16 overflow-hidden py-4">
-              <CatMochi expression="happy" pose="sitting" onNoseClick={handleNoseClick} />
-              <div className="text-2xl sm:text-4xl animate-pulse">☁️ 💖 ✨</div>
-              <CatMilo expression="happy" pose="sitting" onNoseClick={handleNoseClick} />
-            </div>
+          <div className="w-full max-w-lg mx-auto text-center space-y-4 animate-scale-up my-auto px-1">
+            <div className="relative w-full bg-white/90 backdrop-blur-xl rounded-3xl p-5 sm:p-7 border-4 border-pink-300 shadow-2xl shadow-pink-300/40 space-y-5 overflow-hidden">
+              {/* SHINY BACKGROUND AMBIENT GLOW */}
+              <div className="absolute -top-12 -left-12 w-36 h-36 bg-pink-300/40 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-12 -right-12 w-36 h-36 bg-purple-300/40 rounded-full blur-2xl pointer-events-none" />
 
-            <div className="space-y-3 max-w-lg mx-auto bg-white/80 backdrop-blur-md p-4 sm:p-6 rounded-3xl border border-pink-200 shadow-lg">
-              <h2 className="font-display font-black text-2xl sm:text-4xl text-pink-600">
-                🐾 {ANNIVERSARY_CONFIG.introTitle}
-              </h2>
-              <p className="font-handwriting text-sm sm:text-lg text-purple-700 font-bold">
-                "{ANNIVERSARY_CONFIG.introSubtitle}"
-              </p>
+              {/* TOP SPARKLE BADGE */}
+              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500/10 via-rose-500/10 to-purple-500/10 border border-pink-300/70 text-pink-600 font-extrabold text-xs shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-pink-500 animate-spin" />
+                <span>Our Anniversary Story</span>
+                <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 animate-pulse" />
+              </div>
 
-              <button
-                onClick={handleStartStory}
-                className="w-full py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 text-white font-black text-base sm:text-lg shadow-xl hover:scale-105 transition flex items-center justify-center gap-2 animate-bounce"
-              >
-                {ANNIVERSARY_CONFIG.startButtonText} <ArrowRight className="w-5 h-5" />
-              </button>
+              {/* CAT REUNION HERO DISPLAY */}
+              <div className="relative w-full bg-gradient-to-b from-pink-50/90 via-rose-50/70 to-purple-50/90 rounded-2xl p-3 sm:p-4 border-2 border-pink-200/80 flex items-center justify-around overflow-hidden shadow-inner">
+                <div className="transform hover:scale-105 transition duration-300">
+                  <CatMochi expression="love" pose="sitting" onNoseClick={handleNoseClick} />
+                </div>
+
+                <div className="flex flex-col items-center justify-center space-y-1 animate-pulse shrink-0 px-1">
+                  <Heart className="w-6 h-6 sm:w-8 sm:h-8 text-rose-500 fill-rose-500 drop-shadow-[0_0_10px_rgba(255,23,68,0.6)] animate-ping" />
+                  <span className="text-xl sm:text-2xl">✨</span>
+                </div>
+
+                <div className="transform hover:scale-105 transition duration-300">
+                  <CatMilo expression="love" pose="sitting" onNoseClick={handleNoseClick} />
+                </div>
+              </div>
+
+              {/* TITLE & SUBTITLE */}
+              <div className="space-y-2 pt-1">
+                <h2 className="font-display font-black text-2xl sm:text-4xl bg-gradient-to-r from-pink-600 via-rose-500 to-purple-600 bg-clip-text text-transparent drop-shadow-sm leading-tight">
+                  🐾 {ANNIVERSARY_CONFIG.introTitle}
+                </h2>
+                <p className="font-handwriting text-sm sm:text-base text-purple-800 font-bold leading-relaxed px-2">
+                  "{ANNIVERSARY_CONFIG.introSubtitle}"
+                </p>
+              </div>
+
+              {/* HIGH IMPACT CALL TO ACTION BUTTON */}
+              <div className="pt-2">
+                <button
+                  onClick={handleStartStory}
+                  className="w-full py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 text-white font-black text-base sm:text-lg shadow-xl shadow-pink-500/30 hover:scale-105 hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 animate-bounce border-2 border-white/80 cursor-pointer"
+                >
+                  <span>{ANNIVERSARY_CONFIG.startButtonText}</span>
+                  <ArrowRight className="w-5 h-5 text-white" />
+                </button>
+              </div>
             </div>
           </div>
         )}
