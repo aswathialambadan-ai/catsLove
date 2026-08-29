@@ -353,34 +353,68 @@ export function App() {
 
         {/* STAGE 1 — THE WELCOME (CINEMATIC OPENING) */}
         {storyStage === 1 && (
-          <div className="w-full max-w-xl mx-auto text-center space-y-4 sm:space-y-6 animate-fade-in my-auto">
-            <div className="flex justify-center items-center gap-4 sm:gap-8 py-2 sm:py-4">
-              <CatMochi expression="love" pose="reaching" className="scale-95 sm:scale-110" />
-              <Heart className="w-8 h-8 sm:w-12 sm:h-12 text-pink-500 fill-pink-500 animate-ping" />
-              <CatMilo expression="love" pose="reaching" className="scale-95 sm:scale-110" />
-            </div>
+          <div className="w-full max-w-lg mx-auto text-center space-y-4 animate-fade-in my-auto px-1">
+            <div className="relative w-full bg-white/95 backdrop-blur-xl rounded-3xl p-5 sm:p-7 border-4 border-pink-300 shadow-2xl shadow-pink-300/40 space-y-5 overflow-hidden">
+              {/* SHINY BACKGROUND GLOW */}
+              <div className="absolute -top-12 -right-12 w-36 h-36 bg-pink-300/40 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-12 -left-12 w-36 h-36 bg-purple-300/40 rounded-full blur-2xl pointer-events-none" />
 
-            <div className="bg-white/90 backdrop-blur-md p-4 sm:p-6 rounded-3xl border-2 border-pink-300 shadow-xl space-y-3 sm:space-y-4">
-              <p className="font-display text-xl sm:text-2xl font-bold text-slate-700">{ANNIVERSARY_CONFIG.welcomeSubtitle1}</p>
-              <p className="font-display text-xl sm:text-2xl font-bold text-pink-600">{ANNIVERSARY_CONFIG.welcomeSubtitle2}</p>
-              <h3 className="font-display font-black text-2xl sm:text-4xl text-purple-600">
-                {ANNIVERSARY_CONFIG.welcomeSubtitle3}
-              </h3>
+              {/* TOP BADGE */}
+              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500/10 via-rose-500/10 to-purple-500/10 border border-pink-300/70 text-pink-600 font-extrabold text-xs shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-pink-500 animate-spin" />
+                <span>Our Love Journey Begins</span>
+                <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 animate-pulse" />
+              </div>
 
-              <div className="pt-3 sm:pt-4 space-y-2">
-                <span className="text-xs uppercase font-bold text-slate-500 tracking-widest block">Ready to begin?</span>
+              {/* CAT REUNION DISPLAY */}
+              <div className="relative w-full bg-gradient-to-b from-pink-50/90 via-rose-50/70 to-purple-50/90 rounded-2xl p-3 sm:p-4 border-2 border-pink-200/80 flex items-center justify-around overflow-hidden shadow-inner">
+                <div className="transform hover:scale-105 transition duration-300">
+                  <CatMochi expression="love" pose="reaching" />
+                </div>
+
+                <div className="flex flex-col items-center justify-center space-y-1 animate-pulse shrink-0 px-1">
+                  <Heart className="w-8 h-8 sm:w-10 sm:h-10 text-rose-500 fill-rose-500 drop-shadow-[0_0_12px_rgba(255,23,68,0.7)] animate-ping" />
+                  <span className="text-xl sm:text-2xl">✨</span>
+                </div>
+
+                <div className="transform hover:scale-105 transition duration-300">
+                  <CatMilo expression="love" pose="reaching" />
+                </div>
+              </div>
+
+              {/* STYLED TEXT & CAPTIONS */}
+              <div className="space-y-2 pt-1">
+                <p className="font-display font-bold text-lg sm:text-xl text-slate-700">
+                  🐾 {ANNIVERSARY_CONFIG.welcomeSubtitle1}
+                </p>
+                <p className="font-display font-bold text-xl sm:text-2xl text-pink-600">
+                  👩‍❤️‍👨 {ANNIVERSARY_CONFIG.welcomeSubtitle2}
+                </p>
+                <h3 className="font-display font-black text-2xl sm:text-4xl bg-gradient-to-r from-pink-600 via-rose-500 to-purple-600 bg-clip-text text-transparent drop-shadow-sm">
+                  ✨ {ANNIVERSARY_CONFIG.welcomeSubtitle3}
+                </h3>
+
+                {/* SWEET CAPTION */}
+                <div className="p-3 rounded-2xl bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200 text-purple-800 font-handwriting text-xs sm:text-sm font-bold shadow-sm mt-3">
+                  "From random office doubt chats to holding hands forever... Kunjipoo ❤️ Kunjii"
+                </div>
+              </div>
+
+              {/* ACTION CHOICE BUTTONS */}
+              <div className="pt-2 space-y-2">
+                <span className="text-[11px] uppercase font-black text-pink-400 tracking-widest block">Are you ready, my love?</span>
                 <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center">
                   <button
                     onClick={() => handleWelcomeChoice('yes')}
-                    className="w-full sm:flex-1 py-3 rounded-2xl bg-pink-500 text-white font-black text-base shadow hover:bg-pink-600 hover:scale-105 transition"
+                    className="w-full sm:flex-1 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-base shadow-lg shadow-pink-500/30 hover:scale-105 hover:bg-pink-600 transition duration-300 border-2 border-white/80 cursor-pointer animate-pulse"
                   >
-                    💗 YES
+                    💗 YES, I'M READY!
                   </button>
                   <button
                     onClick={() => handleWelcomeChoice('no_choice')}
-                    className="w-full sm:flex-1 py-3 rounded-2xl bg-purple-100 text-purple-800 font-bold text-base border border-purple-300 hover:bg-purple-200 hover:scale-105 transition"
+                    className="w-full sm:flex-1 py-3.5 rounded-full bg-purple-100/90 text-purple-800 font-black text-base border-2 border-purple-300 hover:bg-purple-200 hover:scale-105 transition duration-300 cursor-pointer shadow-sm"
                   >
-                    😼 I HAVE NO CHOICE
+                    😼 I HAVE NO CHOICE!
                   </button>
                 </div>
               </div>
