@@ -262,21 +262,21 @@ export function App() {
       <EasterEggs />
 
       {/* TOP HEADER CONTROLS */}
-      <header className="sticky top-0 z-40 w-full px-4 py-3 bg-white/70 backdrop-blur-lg border-b border-pink-200/50 shadow-sm flex items-center justify-between">
-        <div className="flex items-center gap-2 cursor-pointer" onClick={handleReplayStory}>
-          <span className="text-3xl animate-bounce">🐱</span>
+      <header className="sticky top-0 z-40 w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-white/70 backdrop-blur-lg border-b border-pink-200/50 shadow-sm flex items-center justify-between">
+        <div className="flex items-center gap-1.5 sm:gap-2 cursor-pointer" onClick={handleReplayStory}>
+          <span className="text-2xl sm:text-3xl animate-bounce">🐱</span>
           <div>
-            <h1 className="font-display font-bold text-xl md:text-2xl bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent leading-none">
+            <h1 className="font-display font-bold text-lg sm:text-2xl bg-gradient-to-r from-pink-500 to-rose-500 bg-clip-text text-transparent leading-none">
               Our Story
             </h1>
-            <span className="text-[10px] text-pink-400 font-semibold">Anniversary Journey 💖</span>
+            <span className="text-[9px] sm:text-[10px] text-pink-400 font-semibold block">Anniversary Journey 💖</span>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             onClick={handleToggleAudio}
-            className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold transition ${
+            className={`flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition ${
               audioActive ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
             }`}
           >
@@ -288,34 +288,34 @@ export function App() {
 
       {/* EASTER EGG SECRET POPUP NOTIFICATION */}
       {easterEggMessage && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-pink-500 text-white px-5 py-2 rounded-full font-bold text-xs shadow-xl animate-bounce flex items-center gap-2">
-          <span>{easterEggMessage}</span>
-          <button onClick={() => setEasterEggMessage(null)} className="ml-2 font-black">✕</button>
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-pink-500 text-white px-4 sm:px-5 py-1.5 sm:py-2 rounded-full font-bold text-xs shadow-xl animate-bounce flex items-center gap-2 max-w-[90vw]">
+          <span className="truncate">{easterEggMessage}</span>
+          <button onClick={() => setEasterEggMessage(null)} className="ml-1 font-black shrink-0">✕</button>
         </div>
       )}
 
       {/* MAIN STORY CONTAINER */}
-      <main className={`flex-1 w-full mx-auto px-4 py-6 z-20 flex flex-col justify-center items-center ${storyStage === 12 ? 'max-w-6xl' : 'max-w-4xl'}`}>
+      <main className={`flex-1 w-full mx-auto px-2.5 sm:px-4 py-4 sm:py-6 z-20 flex flex-col justify-center items-center ${storyStage === 12 ? 'max-w-6xl' : 'max-w-4xl'}`}>
         {/* STAGE 0 — THE STORY TEASER */}
         {storyStage === 0 && (
-          <div className="w-full text-center space-y-6 animate-scale-up my-auto">
-            <div className="relative w-full min-h-[300px] bg-white/40 backdrop-blur-md rounded-3xl border-2 border-pink-200 shadow-xl flex items-center justify-between px-8 md:px-16 overflow-hidden">
+          <div className="w-full text-center space-y-4 sm:space-y-6 animate-scale-up my-auto">
+            <div className="relative w-full min-h-[260px] sm:min-h-[300px] bg-white/40 backdrop-blur-md rounded-3xl border-2 border-pink-200 shadow-xl flex items-center justify-between px-3 sm:px-8 md:px-16 overflow-hidden">
               <CatMochi expression="happy" pose="sitting" onNoseClick={handleNoseClick} />
-              <div className="text-4xl animate-pulse">☁️ 💖 ✨</div>
+              <div className="text-2xl sm:text-4xl animate-pulse">☁️ 💖 ✨</div>
               <CatMilo expression="happy" pose="sitting" onNoseClick={handleNoseClick} />
             </div>
 
-            <div className="space-y-3 max-w-lg mx-auto bg-white/80 backdrop-blur-md p-6 rounded-3xl border border-pink-200 shadow-lg">
-              <h2 className="font-display font-black text-3xl md:text-4xl text-pink-600">
+            <div className="space-y-3 max-w-lg mx-auto bg-white/80 backdrop-blur-md p-4 sm:p-6 rounded-3xl border border-pink-200 shadow-lg">
+              <h2 className="font-display font-black text-2xl sm:text-4xl text-pink-600">
                 🐾 {ANNIVERSARY_CONFIG.introTitle}
               </h2>
-              <p className="font-handwriting text-base md:text-lg text-purple-700 font-bold">
+              <p className="font-handwriting text-sm sm:text-lg text-purple-700 font-bold">
                 "{ANNIVERSARY_CONFIG.introSubtitle}"
               </p>
 
               <button
                 onClick={handleStartStory}
-                className="w-full py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 text-white font-black text-lg shadow-xl hover:scale-105 transition flex items-center justify-center gap-2 animate-bounce"
+                className="w-full py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 text-white font-black text-base sm:text-lg shadow-xl hover:scale-105 transition flex items-center justify-center gap-2 animate-bounce"
               >
                 {ANNIVERSARY_CONFIG.startButtonText} <ArrowRight className="w-5 h-5" />
               </button>
@@ -325,32 +325,32 @@ export function App() {
 
         {/* STAGE 1 — THE WELCOME (CINEMATIC OPENING) */}
         {storyStage === 1 && (
-          <div className="w-full max-w-xl mx-auto text-center space-y-6 animate-fade-in my-auto">
-            <div className="flex justify-center items-center gap-8 py-4">
-              <CatMochi expression="love" pose="reaching" className="scale-110" />
-              <Heart className="w-12 h-12 text-pink-500 fill-pink-500 animate-ping" />
-              <CatMilo expression="love" pose="reaching" className="scale-110" />
+          <div className="w-full max-w-xl mx-auto text-center space-y-4 sm:space-y-6 animate-fade-in my-auto">
+            <div className="flex justify-center items-center gap-4 sm:gap-8 py-2 sm:py-4">
+              <CatMochi expression="love" pose="reaching" className="scale-95 sm:scale-110" />
+              <Heart className="w-8 h-8 sm:w-12 sm:h-12 text-pink-500 fill-pink-500 animate-ping" />
+              <CatMilo expression="love" pose="reaching" className="scale-95 sm:scale-110" />
             </div>
 
-            <div className="bg-white/90 backdrop-blur-md p-6 rounded-3xl border-2 border-pink-300 shadow-xl space-y-4">
-              <p className="font-display text-2xl font-bold text-slate-700">{ANNIVERSARY_CONFIG.welcomeSubtitle1}</p>
-              <p className="font-display text-2xl font-bold text-pink-600">{ANNIVERSARY_CONFIG.welcomeSubtitle2}</p>
-              <h3 className="font-display font-black text-3xl md:text-4xl text-purple-600">
+            <div className="bg-white/90 backdrop-blur-md p-4 sm:p-6 rounded-3xl border-2 border-pink-300 shadow-xl space-y-3 sm:space-y-4">
+              <p className="font-display text-xl sm:text-2xl font-bold text-slate-700">{ANNIVERSARY_CONFIG.welcomeSubtitle1}</p>
+              <p className="font-display text-xl sm:text-2xl font-bold text-pink-600">{ANNIVERSARY_CONFIG.welcomeSubtitle2}</p>
+              <h3 className="font-display font-black text-2xl sm:text-4xl text-purple-600">
                 {ANNIVERSARY_CONFIG.welcomeSubtitle3}
               </h3>
 
-              <div className="pt-4 space-y-2">
+              <div className="pt-3 sm:pt-4 space-y-2">
                 <span className="text-xs uppercase font-bold text-slate-500 tracking-widest block">Ready to begin?</span>
-                <div className="flex gap-3 justify-center">
+                <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center">
                   <button
                     onClick={() => handleWelcomeChoice('yes')}
-                    className="flex-1 py-3 rounded-2xl bg-pink-500 text-white font-black text-base shadow hover:bg-pink-600 hover:scale-105 transition"
+                    className="w-full sm:flex-1 py-3 rounded-2xl bg-pink-500 text-white font-black text-base shadow hover:bg-pink-600 hover:scale-105 transition"
                   >
                     💗 YES
                   </button>
                   <button
                     onClick={() => handleWelcomeChoice('no_choice')}
-                    className="flex-1 py-3 rounded-2xl bg-purple-100 text-purple-800 font-bold text-base border border-purple-300 hover:bg-purple-200 hover:scale-105 transition"
+                    className="w-full sm:flex-1 py-3 rounded-2xl bg-purple-100 text-purple-800 font-bold text-base border border-purple-300 hover:bg-purple-200 hover:scale-105 transition"
                   >
                     😼 I HAVE NO CHOICE
                   </button>
