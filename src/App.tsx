@@ -680,56 +680,77 @@ export function App() {
               </div>
             ) : (
               // CINEMATIC FINAL REVEAL OVERLAY
-              <div className="fixed inset-0 z-50 bg-purple-950/95 backdrop-blur-2xl flex flex-col items-center justify-center p-6 text-center text-white space-y-6 select-none animate-fade-in">
-                {revealSubStage === 1 && (
-                  <div className="space-y-4 animate-scale-up">
-                    <Heart className="w-20 h-20 text-rose-500 fill-rose-500 animate-ping mx-auto" />
-                  </div>
-                )}
+              <div className="fixed inset-0 z-50 bg-gradient-to-b from-purple-950 via-slate-900 to-indigo-950/95 backdrop-blur-2xl flex flex-col items-center justify-center p-4 sm:p-6 text-center text-white select-none animate-fade-in overflow-y-auto">
+                <div className="w-full max-w-lg mx-auto bg-white/10 backdrop-blur-xl rounded-3xl p-5 sm:p-7 border-4 border-pink-300/80 shadow-[0_0_60px_rgba(255,128,171,0.5)] space-y-4 relative my-auto">
+                  {/* AMBIENT LIGHT ORBS */}
+                  <div className="absolute -top-12 -left-12 w-36 h-36 bg-pink-500/30 rounded-full blur-2xl pointer-events-none" />
+                  <div className="absolute -bottom-12 -right-12 w-36 h-36 bg-purple-500/30 rounded-full blur-2xl pointer-events-none" />
 
-                {revealSubStage >= 2 && (
-                  <div className="space-y-4 animate-scale-up">
-                    <div className="flex justify-center gap-8">
-                      <CatMochi expression="love" pose="hugging" className="scale-125" />
-                      <CatMilo expression="love" pose="hugging" className="scale-125" />
+                  {/* SUBSTAGE 1: HEART BEAT */}
+                  {revealSubStage === 1 && (
+                    <div className="space-y-4 animate-scale-up py-12">
+                      <Heart className="w-24 h-24 text-rose-500 fill-rose-500 animate-ping mx-auto drop-shadow-[0_0_20px_#FF1744]" />
+                      <p className="font-display font-bold text-xl text-pink-300 animate-pulse">Unlocking your final surprise...</p>
                     </div>
+                  )}
 
-                    <h1 className="font-display font-black text-5xl md:text-7xl text-pink-300 drop-shadow-[0_0_30px_#FF80AB] animate-bounce">
-                      HAPPY ANNIVERSARY ❤️
-                    </h1>
-                  </div>
-                )}
+                  {/* SUBSTAGE 2+: CAT REUNION & CELEBRATION */}
+                  {revealSubStage >= 2 && (
+                    <div className="space-y-3 animate-scale-up">
+                      <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-pink-500/20 border border-pink-300/60 text-pink-300 font-extrabold text-xs shadow-sm">
+                        <Sparkles className="w-3.5 h-3.5 text-pink-300 animate-spin" />
+                        <span>The Ultimate Anniversary Moment</span>
+                        <Heart className="w-3.5 h-3.5 text-rose-400 fill-rose-400 animate-pulse" />
+                      </div>
 
-                {revealSubStage >= 3 && (
-                  <div className="space-y-2 animate-pulse">
-                    <h2 className="font-display font-bold text-3xl md:text-4xl text-amber-300">
-                      I WOULD CHOOSE YOU AGAIN.
-                    </h2>
-                    <p className="font-handwriting text-xl text-purple-200">"In every lifetime."</p>
-                  </div>
-                )}
+                      {/* CATS DISPLAY WITH PROPER MARGIN TO PREVENT TEXT OVERLAP */}
+                      <div className="relative w-full bg-pink-950/40 rounded-2xl p-2.5 sm:p-3 border border-pink-300/30 flex items-center justify-around overflow-hidden shadow-inner my-1">
+                        <CatMochi expression="love" pose="hugging" />
+                        <Heart className="w-8 h-8 text-rose-500 fill-rose-500 animate-ping shrink-0" />
+                        <CatMilo expression="love" pose="hugging" />
+                      </div>
 
-                {revealSubStage >= 4 && (
-                  <div className="space-y-1 font-handwriting text-xl text-pink-200 animate-fade-in">
-                    <p>"In every story."</p>
-                    <p>"In every universe."</p>
-                  </div>
-                )}
+                      {/* HAPPY ANNIVERSARY TITLE */}
+                      <h1 className="font-display font-black text-3xl sm:text-5xl text-pink-300 drop-shadow-[0_0_25px_#FF80AB] tracking-tight leading-tight animate-bounce pt-1">
+                        HAPPY ANNIVERSARY ❤️
+                      </h1>
+                    </div>
+                  )}
 
-                {revealSubStage >= 5 && (
-                  <div className="space-y-6 pt-4 animate-scale-up">
-                    <h2 className="font-display font-black text-4xl md:text-5xl text-rose-400 drop-shadow-[0_0_20px_#FF1744]">
-                      It's always going to be you. ❤️
-                    </h2>
+                  {/* SUBSTAGE 3+: CHOOSING YOU AGAIN */}
+                  {revealSubStage >= 3 && (
+                    <div className="space-y-1 animate-pulse">
+                      <h2 className="font-display font-black text-xl sm:text-3xl text-amber-300 drop-shadow-[0_0_15px_rgba(251,191,36,0.6)]">
+                        I WOULD CHOOSE YOU AGAIN.
+                      </h2>
+                      <p className="font-handwriting text-base sm:text-xl text-pink-200">"In every lifetime."</p>
+                    </div>
+                  )}
 
-                    <button
-                      onClick={handleFinishFinalReveal}
-                      className="px-8 py-3.5 rounded-full bg-pink-500 text-white font-black text-base shadow-xl hover:bg-pink-600 transition animate-bounce"
-                    >
-                      SEE OUR PHOTO ALBUM 📸 ➔
-                    </button>
-                  </div>
-                )}
+                  {/* SUBSTAGE 4+: EVERY UNIVERSE */}
+                  {revealSubStage >= 4 && (
+                    <div className="space-y-0.5 font-handwriting text-base sm:text-lg text-purple-200 animate-fade-in">
+                      <p>"In every story."</p>
+                      <p>"In every universe."</p>
+                    </div>
+                  )}
+
+                  {/* SUBSTAGE 5+: FINAL ACTION BUTTON */}
+                  {revealSubStage >= 5 && (
+                    <div className="space-y-3 pt-2 animate-scale-up">
+                      <h2 className="font-display font-black text-2xl sm:text-3xl text-rose-400 drop-shadow-[0_0_20px_#FF1744]">
+                        It's always going to be you, Kunji! ❤️
+                      </h2>
+
+                      <button
+                        onClick={handleFinishFinalReveal}
+                        className="w-full py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 text-white font-black text-base sm:text-lg shadow-xl shadow-pink-500/50 hover:scale-105 transition-all duration-300 animate-bounce border-2 border-white/80 cursor-pointer"
+                      >
+                        SEE OUR PHOTO ALBUM 📸 ➔
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>
