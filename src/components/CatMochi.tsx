@@ -31,7 +31,7 @@ export const CatMochi: React.FC<CatMochiProps> = ({
     <div className={`relative inline-block select-none transition-all duration-300 ${className}`}>
       <svg
         viewBox="0 0 200 220"
-        className="w-44 h-48 md:w-56 md:h-60 drop-shadow-xl filter transition-transform duration-300 hover:scale-105"
+        className="w-28 h-32 xs:w-36 xs:h-40 sm:w-44 sm:h-48 md:w-56 md:h-60 drop-shadow-xl filter transition-transform duration-300 hover:scale-105 max-w-full"
         style={{ overflow: 'visible' }}
       >
         <defs>
@@ -251,7 +251,7 @@ export const CatMochi: React.FC<CatMochiProps> = ({
           </g>
         </g>
       </svg>
-      <div className="text-center font-bold text-pink-600 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full shadow-md text-sm border border-pink-200 inline-block left-1/2 transform -translate-x-1/2 relative -mt-3">
+      <div className="text-center font-bold text-pink-600 bg-white/90 backdrop-blur-md px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-md text-xs sm:text-sm border border-pink-200 inline-block left-1/2 transform -translate-x-1/2 relative -mt-3 whitespace-nowrap z-10">
         Kunjipoo 🎀
       </div>
     </div>

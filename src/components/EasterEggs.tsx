@@ -12,7 +12,7 @@ export const EasterEggs: React.FC = () => {
       clearTimeout(idleTimer);
       idleTimer = window.setTimeout(() => {
         setIdleMessage("Are you still there? 🥺 I miss you.");
-      }, 8000);
+      }, 10000);
     };
 
     window.addEventListener('mousemove', resetIdleTimer);
@@ -34,8 +34,14 @@ export const EasterEggs: React.FC = () => {
   return (
     <>
       {idleMessage && (
-        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-white/90 backdrop-blur-md px-5 py-2.5 rounded-full border-2 border-pink-300 shadow-xl text-pink-600 font-bold text-xs md:text-sm animate-bounce">
-          🐾 {idleMessage}
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-white/95 backdrop-blur-md px-4 py-2 rounded-full border-2 border-pink-300 shadow-2xl text-pink-600 font-bold text-xs sm:text-sm animate-bounce flex items-center gap-2 max-w-[90vw]">
+          <span>🐾 {idleMessage}</span>
+          <button
+            onClick={() => setIdleMessage(null)}
+            className="ml-1 text-slate-400 hover:text-slate-600 font-black shrink-0"
+          >
+            ✕
+          </button>
         </div>
       )}
     </>

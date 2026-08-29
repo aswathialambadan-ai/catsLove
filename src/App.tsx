@@ -299,7 +299,7 @@ export function App() {
         {/* STAGE 0 — THE STORY TEASER */}
         {storyStage === 0 && (
           <div className="w-full text-center space-y-4 sm:space-y-6 animate-scale-up my-auto">
-            <div className="relative w-full min-h-[260px] sm:min-h-[300px] bg-white/40 backdrop-blur-md rounded-3xl border-2 border-pink-200 shadow-xl flex items-center justify-between px-3 sm:px-8 md:px-16 overflow-hidden">
+            <div className="relative w-full min-h-[220px] sm:min-h-[300px] bg-white/40 backdrop-blur-md rounded-3xl border-2 border-pink-200 shadow-xl flex items-center justify-around sm:justify-between px-2 sm:px-8 md:px-16 overflow-hidden py-4">
               <CatMochi expression="happy" pose="sitting" onNoseClick={handleNoseClick} />
               <div className="text-2xl sm:text-4xl animate-pulse">☁️ 💖 ✨</div>
               <CatMilo expression="happy" pose="sitting" onNoseClick={handleNoseClick} />
