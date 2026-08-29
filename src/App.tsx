@@ -427,30 +427,37 @@ export function App() {
 
         {/* STAGE 3 — UNLOCK THE FIRST BOX */}
         {storyStage === 3 && (
-          <div className="w-full max-w-md mx-auto text-center space-y-6 animate-scale-up my-auto">
-            <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border-4 border-pink-300 shadow-2xl space-y-5">
-              <div className="relative inline-block animate-bounce cursor-pointer" onClick={handleUnlockBox1}>
-                <span className="text-7xl">🎁</span>
-                <Lock className="w-8 h-8 text-pink-500 absolute -top-2 -right-2 bg-white rounded-full p-1 border-2 border-pink-300" />
+          <div className="w-full max-w-lg mx-auto text-center space-y-4 animate-scale-up my-auto px-1">
+            <div className="relative w-full bg-white/95 backdrop-blur-xl rounded-3xl p-5 sm:p-7 border-4 border-pink-300 shadow-2xl shadow-pink-300/40 space-y-5 overflow-hidden">
+              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500/10 via-rose-500/10 to-purple-500/10 border border-pink-300/70 text-pink-600 font-extrabold text-xs shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-pink-500 animate-spin" />
+                <span>Surprise Unlocked</span>
+                <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 animate-pulse" />
               </div>
 
-              <h3 className="font-display font-black text-3xl text-pink-600">
+              <div className="relative inline-block animate-bounce cursor-pointer py-2" onClick={handleUnlockBox1}>
+                <span className="text-7xl sm:text-8xl drop-shadow-lg">🎁</span>
+                <Lock className="w-8 h-8 text-pink-500 absolute -top-1 -right-1 bg-white rounded-full p-1.5 border-2 border-pink-300 shadow-md" />
+              </div>
+
+              <h3 className="font-display font-black text-2xl sm:text-4xl bg-gradient-to-r from-pink-600 via-rose-500 to-purple-600 bg-clip-text text-transparent">
                 🎁 You unlocked your first surprise!
               </h3>
 
-              <div className="p-4 bg-pink-50 rounded-2xl border border-pink-200 text-left space-y-2">
-                <span className="text-xs font-bold text-pink-500 block">{ANNIVERSARY_CONFIG.firstMemory.date}</span>
-                <h4 className="font-bold text-slate-800 text-base">{ANNIVERSARY_CONFIG.firstMemory.title}</h4>
-                <p className="text-xs text-slate-600 font-medium leading-relaxed">
+              <div className="p-4 bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl border border-pink-200 text-left space-y-2 shadow-inner">
+                <span className="text-xs font-bold text-pink-500 block">✨ {ANNIVERSARY_CONFIG.firstMemory.date}</span>
+                <h4 className="font-display font-black text-lg text-slate-800">{ANNIVERSARY_CONFIG.firstMemory.title}</h4>
+                <p className="font-handwriting text-xs sm:text-sm text-slate-700 font-bold leading-relaxed">
                   "{ANNIVERSARY_CONFIG.firstMemory.message}"
                 </p>
               </div>
 
               <button
                 onClick={handleUnlockBox1}
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-base shadow-lg hover:scale-105 transition flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 text-white font-black text-base sm:text-lg shadow-xl shadow-pink-500/30 hover:scale-105 transition flex items-center justify-center gap-2 border-2 border-white/80 cursor-pointer"
               >
-                OPEN BOX & CONTINUE ➔ <ArrowRight className="w-4 h-4" />
+                <span>OPEN BOX & CONTINUE</span>
+                <ArrowRight className="w-5 h-5 text-white" />
               </button>
             </div>
           </div>
@@ -574,38 +581,77 @@ export function App() {
 
         {/* STAGE 9 — THE HEART METER */}
         {storyStage === 9 && (
-          <div className="w-full max-w-lg mx-auto bg-white/90 backdrop-blur-md rounded-3xl p-8 border-4 border-pink-300 shadow-2xl space-y-6 text-center animate-scale-up my-auto">
-            <h3 className="font-display font-black text-3xl text-pink-600">
-              How much do I love you?
-            </h3>
+          <div className="w-full max-w-lg mx-auto text-center space-y-4 animate-scale-up my-auto px-1">
+            <div className="relative w-full bg-white/95 backdrop-blur-xl rounded-3xl p-5 sm:p-7 border-4 border-pink-300 shadow-2xl shadow-pink-300/40 space-y-5 overflow-hidden">
+              {/* SHINY AMBIENT GLOW */}
+              <div className="absolute -top-12 -left-12 w-36 h-36 bg-pink-300/40 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-12 -right-12 w-36 h-36 bg-purple-300/40 rounded-full blur-2xl pointer-events-none" />
 
-            <div className="space-y-3 py-4">
-              <div className="font-display font-black text-6xl text-amber-500 tracking-wider animate-pulse">
-                {heartMeterValue}
+              {/* TOP SPARKLE BADGE */}
+              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-500/10 via-rose-500/10 to-purple-500/10 border border-pink-300/70 text-pink-600 font-extrabold text-xs shadow-sm">
+                <Sparkles className="w-3.5 h-3.5 text-pink-500 animate-spin" />
+                <span>Love Calculator Overload</span>
+                <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500 animate-pulse" />
               </div>
 
-              <div className="w-full bg-pink-200 h-6 rounded-full overflow-hidden p-1 border border-pink-300 shadow-inner">
-                <div
-                  className="bg-gradient-to-r from-pink-500 to-rose-500 h-full rounded-full transition-all duration-300"
-                  style={{ width: `${isHeartMeterOverloaded ? 100 : Math.min(parseInt(heartMeterValue) || 10, 100)}%` }}
-                />
-              </div>
-            </div>
-
-            {isHeartMeterOverloaded && (
-              <div className="space-y-4 animate-bounce">
-                <div className="p-4 bg-red-100 rounded-2xl border-2 border-red-300 text-red-700 font-black text-xl">
-                  ⚠️ ERROR: LOVE TOO LARGE TO CALCULATE! ❤️
+              {/* CAT REUNION DISPLAY */}
+              <div className="relative w-full bg-gradient-to-b from-pink-50/90 via-rose-50/70 to-purple-50/90 rounded-2xl p-3 sm:p-4 border-2 border-pink-200/80 flex items-center justify-around overflow-hidden shadow-inner">
+                <div className="transform hover:scale-105 transition duration-300">
+                  <CatMochi expression="love" pose="reaching" />
                 </div>
 
-                <button
-                  onClick={handleProceedToLetter}
-                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-black text-base shadow-lg hover:scale-105 transition flex items-center justify-center gap-2"
-                >
-                  OPEN MY ANNIVERSARY LETTER 💌 <ArrowRight className="w-4 h-4" />
-                </button>
+                <div className="flex flex-col items-center justify-center space-y-1 animate-pulse shrink-0 px-1">
+                  <Heart className="w-8 h-8 sm:w-10 sm:h-10 text-rose-500 fill-rose-500 drop-shadow-[0_0_15px_rgba(255,23,68,0.8)] animate-ping" />
+                  <span className="text-xl sm:text-2xl">💖</span>
+                </div>
+
+                <div className="transform hover:scale-105 transition duration-300">
+                  <CatMilo expression="love" pose="reaching" />
+                </div>
               </div>
-            )}
+
+              {/* TITLE */}
+              <div className="space-y-1">
+                <h3 className="font-display font-black text-2xl sm:text-4xl bg-gradient-to-r from-pink-600 via-rose-500 to-purple-600 bg-clip-text text-transparent drop-shadow-sm">
+                  How much do I love you? ❤️
+                </h3>
+              </div>
+
+              {/* GAUGE DISPLAY */}
+              <div className="space-y-3 py-2 bg-pink-50/60 rounded-2xl border border-pink-200/70 p-4">
+                <div className="font-display font-black text-5xl sm:text-7xl text-amber-500 tracking-wider drop-shadow-[0_0_20px_rgba(251,191,36,0.6)] animate-pulse">
+                  {heartMeterValue}
+                </div>
+
+                <div className="w-full bg-pink-200/80 h-7 rounded-full overflow-hidden p-1 border border-pink-300 shadow-inner">
+                  <div
+                    className="bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 h-full rounded-full transition-all duration-300 shadow-[0_0_15px_#FF80AB]"
+                    style={{ width: `${isHeartMeterOverloaded ? 100 : Math.min(parseInt(heartMeterValue) || 10, 100)}%` }}
+                  />
+                </div>
+              </div>
+
+              {/* OVERFLOW REVEAL & CAPTION */}
+              {isHeartMeterOverloaded && (
+                <div className="space-y-4 animate-bounce pt-1">
+                  <div className="p-3.5 bg-gradient-to-r from-rose-500 to-pink-600 rounded-2xl border-2 border-white text-white font-black text-sm sm:text-lg shadow-xl shadow-pink-500/30 flex items-center justify-center gap-2">
+                    <span>⚠️ ERROR: LOVE TOO LARGE TO CALCULATE! ❤️</span>
+                  </div>
+
+                  <div className="p-3 rounded-2xl bg-purple-50 border border-purple-200 text-purple-800 font-handwriting text-xs sm:text-sm font-bold shadow-sm">
+                    "My heart has no limits for you, Kunji... Infinity & beyond!" 💖
+                  </div>
+
+                  <button
+                    onClick={handleProceedToLetter}
+                    className="w-full py-4 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 text-white font-black text-base sm:text-lg shadow-xl shadow-pink-500/30 hover:scale-105 transition duration-300 flex items-center justify-center gap-2 border-2 border-white/80 cursor-pointer"
+                  >
+                    <span>OPEN MY ANNIVERSARY LETTER 💌</span>
+                    <ArrowRight className="w-5 h-5 text-white" />
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         )}
 
